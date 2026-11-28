@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보리수 ‘건축담당’ 소개합니다</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0E1D19;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;box-sizing:border-box;overflow:hidden;display:none}
+#stage>section.on{display:flex}
+h1,h2,h3,p{margin:0}
+:root {
+  --ink: #17302A;
+  --cream: #F5EFE3;
+  --coral: #FF6A3D;
+  --mint: #BFE3CF;
+  --soft: #4A5A54;
+}
+section {
+  padding: 128px;
+  font-family: 'Noto Sans KR', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+}
+section.dark { background: var(--ink); color: var(--cream); }
+.display { font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-weight: 400; letter-spacing: -1px; margin: 0; }
+.pill {
+  align-self: flex-start;
+  background: var(--coral);
+  color: var(--ink);
+  font-size: 24px;
+  font-weight: 700;
+  padding: 8px 24px;
+  border-radius: 999px;
+  margin: 0;
+}
+h2.title { font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-weight: 400; font-size: 72px; line-height: 1.15; margin: 24px 0 0 0; }
+.dark h2.title { color: var(--cream); }
+.accent { color: var(--coral); }
+
+/* cover */
+.cover-ring { position: absolute; border-radius: 50%; }
+.cover-kicker { font-size: 40px; font-weight: 700; color: var(--mint); margin: 0; }
+.cover-big { font-size: 200px; line-height: 1.05; color: var(--coral); }
+.cover-sub { font-size: 120px; line-height: 1.1; color: var(--cream); }
+.cover-foot { font-size: 24px; color: var(--mint); margin: 0; }
+
+/* people */
+.people-head { display: flex; align-items: baseline; gap: 32px; }
+.people-photo { width: 1600px; height: 680px; object-fit: cover; border-radius: 32px; margin-top: 32px; align-self: center; border: 6px solid var(--ink); }
+
+.faces { display: grid; grid-template-columns: repeat(5, 320px); gap: 20px; margin-top: 36px; }
+.face { position: relative; width: 320px; height: 240px; border-radius: 20px; overflow: hidden; background: var(--ink); }
+.face img { width: 320px; height: 240px; object-fit: cover; }
+.nm { position: absolute; left: 12px; bottom: 12px; margin: 0; background: var(--ink); color: var(--cream); font-size: 24px; font-weight: 700; padding: 4px 16px; border-radius: 999px; white-space: nowrap; }
+.nm.lead { background: var(--coral); color: var(--ink); font-size: 22px; letter-spacing: -0.5px; padding: 4px 12px; left: 8px; bottom: 8px; }
+.nm .rl { font-weight: 400; }
+
+/* org */
+.org { display: flex; flex-direction: column; align-items: center; margin-top: 40px; }
+.leader { background: var(--ink); color: var(--cream); border-radius: 28px; padding: 28px 64px; text-align: center; width: 560px; }
+.leader p { margin: 0; }
+.role { font-size: 24px; font-weight: 700; color: var(--mint); }
+.leader .role { color: var(--coral); }
+.name { font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: 72px; line-height: 1.1; }
+.stem { width: 6px; height: 40px; background: var(--ink); }
+.bar { width: 1048px; height: 6px; background: var(--ink); }
+.heads { display: flex; gap: 64px; }
+.branch { display: flex; flex-direction: column; align-items: center; width: 460px; }
+.head-card { background: #FBF8F1; border: 6px solid var(--ink); border-radius: 28px; padding: 24px 32px; text-align: center; width: 460px; box-sizing: border-box; }
+.head-card p { margin: 0; }
+.field { font-size: 40px; font-weight: 900; }
+.head-card .name { font-size: 44px; }
+.head-card .role { color: #B4401A; }
+.team { margin-top: 40px; border: 4px dashed var(--ink); border-radius: 28px; padding: 20px 48px; text-align: center; width: 1508px; box-sizing: border-box; }
+.team p { margin: 0; font-size: 32px; }
+
+/* work */
+.cards { display: flex; gap: 40px; margin-top: 56px; flex: 1; }
+.card { flex: 1; border-radius: 32px; padding: 48px; display: flex; flex-direction: column; gap: 20px; }
+.card h3 { font-size: 40px; font-weight: 900; line-height: 1.25; margin: 0; }
+.card p { font-size: 28px; line-height: 1.55; margin: 0; }
+.card .tag { font-size: 24px; font-weight: 700; margin-top: auto; }
+.dark .card { background: #21413A; }
+.dark .card h3 { color: var(--cream); }
+.dark .card p { color: #D6E6DE; }
+.dark .card .tag { color: var(--coral); }
+.light .card { background: #FBF8F1; border: 4px solid var(--ink); }
+.light .card p { color: var(--soft); }
+.light .card .tag { color: #B4401A; }
+.card .ico { width: 64px; height: 64px; }
+.dark .card .ico { color: var(--coral); }
+.light .card .ico { color: #B4401A; }
+
+/* join */
+section.join { background: var(--coral); color: var(--ink); justify-content: center; }
+.join-big { font-size: 120px; line-height: 1.15; }
+.join-sub { font-size: 44px; font-weight: 700; margin: 40px 0 0 0; }
+.join-foot { font-size: 32px; margin: 24px 0 0 0; }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } }
+.rise { animation: rise 0.6s ease-out both; }
+.d1 { animation-delay: 0.15s; }
+.d2 { animation-delay: 0.3s; }
+.d3 { animation-delay: 0.45s; }
+
+.hud{position:fixed;right:16px;bottom:12px;color:#BFE3CF;font:14px 'Noto Sans KR',sans-serif;opacity:.7;user-select:none}
+body{cursor:pointer}
+</style></head><body>
+<div id="stage">
+<section id="cover" class="dark" style="justify-content:center">
+<div class="cover-ring" style="width:760px;height:760px;right:-160px;top:-200px;border:6px solid #FF6A3D"></div>
+<div class="cover-ring" style="width:420px;height:420px;right:220px;bottom:-180px;background:#21413A"></div>
+<p class="cover-kicker rise" style="margin-bottom:30px">정토사회문화회관 보리수</p>
+<h1 class="display cover-big rise d1">‘건축담당’</h1>
+<p class="display cover-sub rise d2" style="margin:0">소개합니다. ^^</p>
+<p class="cover-foot rise d3" style="margin-top:56px">도반과 행복하게, 도량은 청정하게!</p>
+
+</section>
+
+<section id="people" style="padding:96px 120px">
+<div class="people-head">
+<p class="pill">건축담당</p>
+<h2 class="title" style="margin:0">도반과 행복하게, <span class="accent" style="color:#D9481B">도량은 청정하게!</span></h2>
+</div>
+<div class="faces">
+<div class="face rise"><img src="img/jumyeong.jpg" alt="주명"><p class="nm lead">주명 · <span class="rl">담당법사</span></p></div>
+<div class="face rise"><img src="img/03.jpg" alt="신학철"><p class="nm lead">신학철 · <span class="rl">부소장</span></p></div>
+<div class="face rise"><img src="img/04.jpg" alt="서성영"><p class="nm lead">서성영 · <span class="rl">대장 · 인테리어장</span></p></div>
+<div class="face rise"><img src="img/06.jpg" alt="조윤범"><p class="nm lead">조윤범 · <span class="rl">설계장</span></p></div>
+<div class="face rise"><img src="img/01.jpg" alt="이원진"><p class="nm lead">이원진 · <span class="rl">누수균열장</span></p></div>
+<div class="face rise d1"><img src="img/08.jpg" alt="김남이"><p class="nm">김남이</p></div>
+<div class="face rise d1"><img src="img/13.jpg" alt="김종건"><p class="nm">김종건</p></div>
+<div class="face rise d1"><img src="img/09.jpg" alt="김주현"><p class="nm">김주현</p></div>
+<div class="face rise d1"><img src="img/10.jpg" alt="김태일"><p class="nm">김태일</p></div>
+<div class="face rise d1"><img src="img/02.jpg" alt="김형수"><p class="nm">김형수</p></div>
+<div class="face rise d2"><img src="img/14.jpg" alt="박은지"><p class="nm">박은지</p></div>
+<div class="face rise d2"><img src="img/11.jpg" alt="이재룡"><p class="nm">이재룡</p></div>
+<div class="face rise d2"><img src="img/12.jpg" alt="이재웅"><p class="nm">이재웅</p></div>
+<div class="face rise d2"><img src="img/07.jpg" alt="최상필"><p class="nm">최상필</p></div>
+<div class="face rise d2"><img src="img/05.jpg" alt="최인자"><p class="nm">최인자</p></div>
+</div>
+
+</section>
+
+<section id="org">
+<p class="pill">조직표</p>
+<h2 class="title">건축담당(총 27명)은 이렇게 움직입니다</h2>
+<div class="org">
+<div class="leader rise">
+<p class="role">건축담당 · 대장</p>
+<p class="name">서성영</p>
+</div>
+<div class="stem"></div>
+<div class="bar"></div>
+<div class="heads">
+<div class="branch rise d1"><div class="stem"></div><div class="head-card"><p class="field">인테리어</p><p class="name">서성영</p><p class="role">분야장</p></div></div>
+<div class="branch rise d2"><div class="stem"></div><div class="head-card"><p class="field">설계</p><p class="name">조윤범</p><p class="role">분야장</p></div></div>
+<div class="branch rise d3"><div class="stem"></div><div class="head-card"><p class="field">누수·균열</p><p class="name">이원진</p><p class="role">분야장</p></div></div>
+</div>
+<div class="team rise d3"><p><b>소속 팀원</b> · 조직 구성 중 — 이 자리는 새로 오실 보리수님의 자리입니다</p></div>
+</div>
+
+</section>
+
+<section id="work1" class="dark">
+<p class="pill">하는 일 01</p>
+<h2 class="title">회관 건물을 직접 살피고 돌봅니다</h2>
+<div class="cards">
+<div class="card rise">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+<h3>정기 점검·봉사</h3>
+<p>매일 회관에 나와 옥탑부터 지하까지 건물 곳곳을 살핍니다.</p>
+<p class="tag">#매일 #현장점검</p>
+</div>
+<div class="card rise d1">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+<h3>누수·들뜸 보수</h3>
+<p>누수, 타일 들뜸, 저수조 벽체 누수 등 다양한 주제의 보수 현황을 챙기고 해결해 갑니다.</p>
+<p class="tag">#누수 #타일 #저수조</p>
+</div>
+<div class="card rise d2">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+<h3>원인부터 진단</h3>
+<p>선큰·계단실 화강석 물얼룩, 저수조실 벽체 누수, 저수조실 천장 탈락 등 하자의 근본 원인을 짚어내고, 근본 해결 방향을 세웁니다.</p>
+<p class="tag">#화강석 #저수조실 #근본해결</p>
+</div>
+</div>
+
+</section>
+
+<section id="work2" class="light">
+<div style="display:flex;gap:16px;align-items:center">
+<p class="pill">하는 일 02</p>
+<p class="pill" style="background:#17302A;color:#F5EFE3">새로 시작하는 일</p>
+</div>
+<h2 class="title">기록을 모아 회관의 지식으로 쌓아 가려 합니다</h2>
+<div class="cards">
+<div class="card rise">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+<h3>건물관리 일지</h3>
+<p>날짜·위치·작업유형·담당자·관련업체를 매번 같은 형식으로 기록해 나갑니다.</p>
+<p class="tag">#한결같은형식 #누적</p>
+</div>
+<div class="card rise d1">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+<h3>사례 정리</h3>
+<p>현상–원인–조치를 잇는 삼단계 업무 고리를 차곡차곡 사례로 정리하겠습니다.</p>
+<p class="tag">#현상원인조치 #사례정리 #축적</p>
+</div>
+<div class="card rise d2">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+<h3>패턴이 보이도록</h3>
+<p>어느 위치에서 어떤 문제가 반복되는지, 누구에게 연락하면 되는지가 한눈에 드러나게 합니다.</p>
+<p class="tag">#다음사람을위해</p>
+</div>
+</div>
+
+</section>
+
+<section id="work3" class="dark">
+<p class="pill">하는 일 03</p>
+<h2 class="title">함께 배우고, 대중과 나눕니다</h2>
+<div class="cards">
+<div class="card rise">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+<h3>금요정진 발표</h3>
+<p>약 9주에 한 번 건축분과 발표를 맡습니다. 링크 하나로 누구나 보는 웹 발표자료로 진행합니다.</p>
+<p class="tag">#약9주에한번 #웹발표</p>
+</div>
+<div class="card rise d1">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg>
+<h3>건축담당 내부 교육</h3>
+<p>건축담당을 대상으로 건축 관련 내용을 교육하여 건축담당들의 회관 봉사 활동을 지원합니다.</p>
+<p class="tag">#내부교육 #활동지원</p>
+</div>
+<div class="card rise d2">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+<h3>좋은 건축물 보기</h3>
+<p>지역사회에 보탬이 되는 건축물을 함께 보고, 답사하며 안목을 키웁니다.</p>
+<p class="tag">#답사 #건축안목</p>
+</div>
+</div>
+<p class="rise d3" style="font-size:28px;margin:32px 0 0 0;color:#D6E6DE"><b style="color:#FF6A3D">지난 발표 보기 →</b> <a target="_blank" rel="noopener" href="https://selstr.github.io/borisu-arch/" style="color:#F5EFE3">selstr.github.io/borisu-arch</a></p>
+
+</section>
+
+<section id="join" class="join">
+<div class="cover-ring" style="width:640px;height:640px;right:-120px;top:-160px;border:6px solid #17302A"></div>
+<p class="pill rise" style="background:#17302A;color:#F5EFE3">함께해요</p>
+<h2 class="display join-big rise d1" style="margin-top:32px">건축담당에서<br>함께할 보리수를<br>기다립니다 ^^</h2>
+<p class="join-sub rise d2">도반과 행복하게, 도량은 청정하게!</p>
+<p class="join-foot rise d3">인테리어 · 설계 · 누수·균열 — 마음 가는 분야로 오세요</p>
+
+</section>
+
+</div>
+<div class="hud" id="hud"></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage'),hud=document.getElementById('hud');
+let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${k}) translate(-50%,-50%)`;st.style.transformOrigin='0 0';st.style.left='50%';st.style.top='50%';st.style.transform=`translate(-50%,-50%) scale(${k})`;st.style.transformOrigin='center';}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));hud.textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));}
+addEventListener('click',e=>{if(e.target.closest('a'))return;show(e.clientX<innerWidth*0.3?i-1:i+1);});
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key))show(i+1);if(['ArrowLeft','PageUp','Backspace'].includes(e.key))show(i-1);});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX);addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)show(i+(d<0?1:-1));x0=null;});
+addEventListener('resize',fit);fit();show(i);
+</script></body></html>
